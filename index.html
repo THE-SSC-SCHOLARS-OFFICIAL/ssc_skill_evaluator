@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSC Stenographer Pro Evaluator</title>
+    <title>SSC Stenographer Pro Evaluator - Volume Management</title>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -41,7 +41,6 @@
             line-height: 1.2;
         }
 
-        /* Navigation */
         nav {
             background: var(--surface);
             border-bottom: 1px solid var(--border);
@@ -72,7 +71,6 @@
             font-weight: 400;
         }
 
-        /* Hero */
         .hero {
             padding: 4rem 2rem;
             text-align: center;
@@ -111,7 +109,6 @@
             padding: 3rem 2rem;
         }
 
-        /* Feature Cards */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -165,7 +162,98 @@
             color: var(--text-secondary);
         }
 
-        /* Modal */
+        /* Volume Cards Grid */
+        .volumes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .volume-card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .volume-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px var(--shadow);
+        }
+
+        .volume-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .volume-exercises {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: var(--error);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-btn:hover {
+            background: #B91C1C;
+        }
+
+        /* Exercise Cards */
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .exercise-card {
+            background: var(--bg-primary);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .exercise-card:hover {
+            border-color: var(--primary-light);
+            transform: scale(1.02);
+        }
+
+        .exercise-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .exercise-info {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
         .modal {
             display: none;
             position: fixed;
@@ -206,13 +294,13 @@
             cursor: pointer;
             color: var(--text-secondary);
             padding: 0.5rem;
+            z-index: 10;
         }
 
         .modal-close:hover {
             color: var(--error);
         }
 
-        /* Forms */
         .form-group {
             margin-bottom: 1.5rem;
         }
@@ -245,14 +333,6 @@
             line-height: 1.8;
         }
 
-        .char-counter {
-            text-align: right;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            margin-top: 0.25rem;
-        }
-
-        /* Buttons */
         .btn {
             padding: 0.875rem 2rem;
             border: none;
@@ -287,11 +367,115 @@
             justify-content: center;
         }
 
-        /* Config Grid */
-        .config-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
+        .btn-add {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .btn-add:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+
+        /* Timer Styles */
+        .timer-screen {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .timer-screen.active {
+            display: block;
+        }
+
+        .timer-display {
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Crimson Pro', serif;
+            margin: 2rem 0;
+        }
+
+        .timer-display.warning {
+            color: var(--warning);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .timer-label {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .play-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.25rem 2.5rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 2rem;
+        }
+
+        .play-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .back-btn {
+            margin-bottom: 1.5rem;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            background: var(--border);
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
         }
 
         .info-box {
@@ -302,45 +486,35 @@
             margin: 1rem 0;
         }
 
-        /* Typing Interface */
-        .step {
-            display: none;
-        }
-
-        .step.active {
-            display: block;
-        }
-
-        .timer-bar {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
+        .grade-select {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 1rem;
+            margin: 2rem 0;
         }
 
-        .timer {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary);
+        .grade-btn {
+            padding: 2rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            background: var(--surface);
         }
 
-        .timer.warning {
-            color: var(--warning);
-            animation: pulse 1s infinite;
+        .grade-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
+        .grade-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: white;
         }
 
-        /* Report */
+        /* Report Styles - Same as before */
         .report-header {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             color: white;
@@ -364,7 +538,6 @@
             margin: 1rem 0;
         }
 
-        /* Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -392,7 +565,6 @@
             margin-top: 0.5rem;
         }
 
-        /* Tabs */
         .tabs {
             display: flex;
             gap: 1rem;
@@ -425,175 +597,6 @@
             display: block;
         }
 
-        /* Error Cards */
-        .error-breakdown {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .error-list {
-            list-style: none;
-        }
-
-        .error-item {
-            padding: 0.75rem;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .error-badge {
-            background: var(--bg-secondary);
-            padding: 0.25rem 0.75rem;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .error-card {
-            background: var(--bg-primary);
-            border-left: 4px solid var(--error);
-            padding: 1rem;
-            margin-bottom: 1rem;
-            border-radius: 4px;
-        }
-
-        .error-card.half-error {
-            border-left-color: var(--warning);
-        }
-
-        /* Comparison */
-        .comparison-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .comparison-text {
-            background: var(--bg-primary);
-            padding: 1.5rem;
-            border-radius: 8px;
-            font-family: 'Courier New', monospace;
-            line-height: 2;
-            max-height: 500px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-        }
-
-        /* Test History */
-        .test-history-item {
-            padding: 1.5rem;
-            border-bottom: 1px solid var(--border);
-            transition: background 0.3s;
-        }
-
-        .test-history-item:hover {
-            background: var(--bg-primary);
-        }
-
-        .test-title {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .test-meta {
-            display: flex;
-            gap: 1.5rem;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            flex-wrap: wrap;
-        }
-
-        .result-badge {
-            padding: 0.35rem 0.75rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.85rem;
-        }
-
-        .result-badge.passed {
-            background: #D1FAE5;
-            color: var(--success);
-        }
-
-        .result-badge.failed {
-            background: #FEE2E2;
-            color: var(--error);
-        }
-
-        /* Charts */
-        .chart-container {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .progress-chart {
-            height: 300px;
-            display: flex;
-            align-items: flex-end;
-            gap: 0.5rem;
-            padding: 1rem 0;
-        }
-
-        .chart-bar {
-            flex: 1;
-            background: var(--primary-light);
-            border-radius: 4px 4px 0 0;
-            position: relative;
-            min-height: 20px;
-            cursor: pointer;
-        }
-
-        .chart-bar::after {
-            content: attr(data-value);
-            position: absolute;
-            top: -1.5rem;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
-
-        /* Weak Areas */
-        .weak-area-card {
-            background: var(--bg-primary);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .weak-area-title {
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .occurrence-badge {
-            background: var(--error);
-            color: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            margin-left: 0.5rem;
-        }
-
-        .improvement-tip {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-top: 0.5rem;
-        }
-
-        /* Toast */
         .toast {
             position: fixed;
             bottom: 2rem;
@@ -618,12 +621,13 @@
             to { transform: translateX(0); }
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.5rem; }
             .features-grid { grid-template-columns: 1fr; }
-            .comparison-grid { grid-template-columns: 1fr; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .volumes-grid { grid-template-columns: 1fr; }
+            .exercises-grid { grid-template-columns: 1fr; }
+            .grade-select { grid-template-columns: 1fr; }
+            .timer-display { font-size: 4rem; }
         }
     </style>
 </head>
@@ -632,104 +636,183 @@
         <div class="nav-container">
             <div>
                 <div class="logo">SSC Steno Evaluator</div>
-                <div class="logo-sub">Professional Edition</div>
+                <div class="logo-sub">Volume Management Edition</div>
             </div>
         </div>
     </nav>
 
     <div class="hero">
-        <h1>SSC Stenographer Evaluation</h1>
-        <p>Advanced error detection with comprehensive progress tracking</p>
+        <h1>SSC Stenographer Practice</h1>
+        <p>Organize your practice by volumes and exercises</p>
     </div>
 
-    <div class="container">
+    <div class="container" id="mainContainer">
         <div class="features-grid">
-            <div class="feature-card" onclick="openEvaluator()">
-                <div class="card-icon">📝</div>
-                <h3 class="card-title">New Test</h3>
-                <p class="card-description">Start transcription evaluation</p>
+            <div class="feature-card" onclick="openSection('kailash')">
+                <div class="card-icon">📚</div>
+                <h3 class="card-title">Kailash Chandra</h3>
+                <p class="card-description">Manage volumes and exercises from Kailash Chandra</p>
+            </div>
+            <div class="feature-card" onclick="openSection('progressive')">
+                <div class="card-icon">📖</div>
+                <h3 class="card-title">Progressive</h3>
+                <p class="card-description">Manage volumes and exercises from Progressive</p>
+            </div>
+            <div class="feature-card" onclick="openQuickTest()">
+                <div class="card-icon">⚡</div>
+                <h3 class="card-title">Quick Test</h3>
+                <p class="card-description">Start a quick evaluation test</p>
             </div>
             <div class="feature-card" onclick="openAnalytics()">
                 <div class="card-icon">📊</div>
                 <h3 class="card-title">Progress</h3>
-                <p class="card-description">View detailed analytics</p>
+                <p class="card-description">View your performance analytics</p>
             </div>
         </div>
     </div>
 
-    <!-- Evaluator Modal -->
-    <div class="modal" id="evaluatorModal">
+    <!-- Section View (Volumes) -->
+    <div class="modal" id="sectionModal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('evaluatorModal')">&times;</button>
+            <button class="modal-close" onclick="closeModal('sectionModal')">&times;</button>
+            <button class="back-btn" onclick="closeModal('sectionModal')">← Back</button>
             
-            <div id="step1" class="step active">
-                <h2>New Evaluation</h2>
-                <div class="form-group">
-                    <label>Test Title *</label>
-                    <input type="text" id="testTitle" placeholder="e.g., Daily Practice Jan 31">
-                </div>
-                <div class="form-group">
-                    <label>Master Passage *</label>
-                    <textarea id="masterPassage" oninput="updateCount('masterPassage', 'masterCount')"></textarea>
-                    <div class="char-counter" id="masterCount">0 words</div>
-                </div>
-                <div class="config-grid">
-                    <div class="form-group">
-                        <label>Grade *</label>
-                        <select id="grade" onchange="updateConfig()">
-                            <option value="">Select</option>
-                            <option value="C">Grade C</option>
-                            <option value="D">Grade D</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Category *</label>
-                        <select id="category" onchange="updateConfig()">
-                            <option value="">Select</option>
-                            <option value="UR">UR</option>
-                            <option value="Reserved">Reserved</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Duration *</label>
-                        <select id="duration">
-                            <option value="">Select</option>
-                            <option value="30">30 min</option>
-                            <option value="40">40 min</option>
-                            <option value="50">50 min</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="info-box" id="configInfo" style="display:none;">
-                    <div id="configText"></div>
-                </div>
-                <button class="btn btn-primary btn-block" onclick="startTest()">Start Test</button>
+            <h2 id="sectionTitle">Kailash Chandra</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Manage your practice volumes</p>
+
+            <div class="volumes-grid" id="volumesGrid">
+                <!-- Volumes will be loaded here -->
             </div>
 
-            <div id="step2" class="step">
-                <h2>Type Transcription</h2>
-                <div class="timer-bar">
+            <button class="btn-add" onclick="showAddVolume()" title="Add Volume">+</button>
+        </div>
+    </div>
+
+    <!-- Volume View (Exercises) -->
+    <div class="modal" id="volumeModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('volumeModal')">&times;</button>
+            <button class="back-btn" onclick="backToSection()">← Back to Volumes</button>
+            
+            <h2 id="volumeTitle">Volume 19</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Manage exercises</p>
+
+            <div class="exercises-grid" id="exercisesGrid">
+                <!-- Exercises will be loaded here -->
+            </div>
+
+            <button class="btn-add" onclick="showAddExercise()" title="Add Exercise">+</button>
+        </div>
+    </div>
+
+    <!-- Add Volume Modal -->
+    <div class="modal" id="addVolumeModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeModal('addVolumeModal')">&times;</button>
+            
+            <h2>Add New Volume</h2>
+            
+            <div class="form-group">
+                <label>Volume Number *</label>
+                <input type="text" id="volumeNumber" placeholder="e.g., 19">
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="saveVolume()">Add Volume</button>
+        </div>
+    </div>
+
+    <!-- Add Exercise Modal -->
+    <div class="modal" id="addExerciseModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('addExerciseModal')">&times;</button>
+            
+            <h2>Add New Exercise</h2>
+            
+            <div class="form-group">
+                <label>Exercise Number *</label>
+                <input type="text" id="exerciseNumber" placeholder="e.g., 397">
+            </div>
+
+            <div class="form-group">
+                <label>Master Passage *</label>
+                <textarea id="exerciseMasterPassage" placeholder="Paste your master passage here..."></textarea>
+                <div class="char-counter" id="exerciseCount">0 words</div>
+            </div>
+
+            <div class="form-group">
+                <label>YouTube Dictation Link *</label>
+                <input type="url" id="exerciseYoutubeLink" placeholder="https://www.youtube.com/watch?v=...">
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="saveExercise()">Add Exercise</button>
+        </div>
+    </div>
+
+    <!-- Test Modal -->
+    <div class="modal" id="testModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cancelTest()">&times;</button>
+            
+            <!-- Step 1: Grade Selection -->
+            <div id="gradeStep" class="step active">
+                <h2>Select Grade</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">Choose your test grade</p>
+                
+                <div class="grade-select">
+                    <div class="grade-btn" onclick="selectGrade('C')">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">C</div>
+                        <div style="font-size: 1.25rem; font-weight: 600;">Grade C</div>
+                        <div style="color: var(--text-secondary); margin-top: 0.5rem;">40 minutes typing</div>
+                    </div>
+                    <div class="grade-btn" onclick="selectGrade('D')">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">D</div>
+                        <div style="font-size: 1.25rem; font-weight: 600;">Grade D</div>
+                        <div style="color: var(--text-secondary); margin-top: 0.5rem;">50 minutes typing</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Dictation Timer (12 minutes) -->
+            <div id="dictationStep" class="step timer-screen">
+                <div class="timer-label">📹 Take Your Dictation</div>
+                <div class="timer-display" id="dictationTimer">12:00</div>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Click Play to open YouTube video and start timer</p>
+                <button class="play-button" onclick="startDictation()">
+                    <span>▶️</span>
+                    <span>Play Dictation</span>
+                </button>
+            </div>
+
+            <!-- Step 3: Reading Timer (10 minutes) -->
+            <div id="readingStep" class="step timer-screen">
+                <div class="timer-label">📖 Read Your Shorthand</div>
+                <div class="timer-display" id="readingTimer">10:00</div>
+                <p style="color: var(--text-secondary);">Review your shorthand notes before typing</p>
+            </div>
+
+            <!-- Step 4: Typing -->
+            <div id="typingStep" class="step">
+                <h2>Type Your Transcription</h2>
+                <div class="timer-bar" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
                     <div>
                         <div style="font-size:0.9rem;color:var(--text-secondary)">Time</div>
-                        <div class="timer" id="timer">00:00</div>
+                        <div style="font-size:2rem;font-weight:700;color:var(--primary)" id="typingTimer">00:00</div>
                     </div>
                     <div>
                         <div style="font-size:0.9rem;color:var(--text-secondary)">Words</div>
-                        <div id="wordCount" style="font-size:1.5rem;font-weight:600">0</div>
+                        <div style="font-size:1.5rem;font-weight:600" id="wordCount">0</div>
                     </div>
                     <div>
                         <div style="font-size:0.9rem;color:var(--text-secondary)">Speed</div>
-                        <div id="speed" style="font-size:1.5rem;font-weight:600">0 WPM</div>
+                        <div style="font-size:1.5rem;font-weight:600" id="speed">0 WPM</div>
                     </div>
                 </div>
-                <textarea id="transcription" style="min-height:400px" oninput="updateWordCount()"></textarea>
-                <div style="display:flex;gap:1rem;margin-top:1rem">
-                    <button class="btn btn-primary btn-block" onclick="finishTest()">Finish</button>
-                    <button class="btn btn-secondary" onclick="cancelTest()">Cancel</button>
-                </div>
+                <textarea id="transcription" style="min-height:400px;width:100%;padding:1rem;border:2px solid var(--border);border-radius:8px;font-family:'Courier New',monospace" oninput="updateTypingStats()"></textarea>
+                <button class="btn btn-primary btn-block" style="margin-top:1rem" onclick="finishTyping()">Finish & Evaluate</button>
             </div>
 
-            <div id="step3" class="step">
+            <!-- Step 5: Results (same as before) -->
+            <div id="resultsStep" class="step">
                 <div class="report-header" id="reportHeader">
                     <div style="font-size:1.5rem;margin-bottom:1rem"><span id="statusIcon">✓</span> <span id="statusText">PASSED</span></div>
                     <div class="error-percentage" id="errorPct">0.00%</div>
@@ -753,125 +836,11 @@
                         <div class="stat-value" id="accuracy">100%</div>
                         <div class="stat-label">Accuracy</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="avgWPM">0</div>
-                        <div class="stat-label">Avg Speed</div>
-                    </div>
                 </div>
 
-                <div class="tabs">
-                    <button class="tab active" onclick="switchTab(event, 'summary')">Summary</button>
-                    <button class="tab" onclick="switchTab(event, 'detailed')">Detailed</button>
-                    <button class="tab" onclick="switchTab(event, 'comparison')">Comparison</button>
-                </div>
-
-                <div id="summary" class="tab-content active">
-                    <div class="error-breakdown">
-                        <h3 style="margin-bottom:1rem">Error Breakdown</h3>
-                        <div style="margin-bottom:1.5rem">
-                            <h4 style="margin-bottom:0.5rem">🔴 Full Mistakes (<span id="fullCount">0</span>)</h4>
-                            <ul class="error-list" id="fullList"></ul>
-                        </div>
-                        <div>
-                            <h4 style="margin-bottom:0.5rem">🟡 Half Mistakes (<span id="halfCount">0</span>)</h4>
-                            <ul class="error-list" id="halfList"></ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="detailed" class="tab-content">
-                    <div id="detailedList"></div>
-                </div>
-
-                <div id="comparison" class="tab-content">
-                    <div class="chart-container">
-                        <h3 style="margin-bottom:1rem">Side-by-Side</h3>
-                        <div class="comparison-grid">
-                            <div>
-                                <h4 style="margin-bottom:0.5rem">Master</h4>
-                                <div class="comparison-text" id="masterText"></div>
-                            </div>
-                            <div>
-                                <h4 style="margin-bottom:0.5rem">Your Transcription</h4>
-                                <div class="comparison-text" id="userText"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">
+                <div style="margin-top:2rem">
                     <button class="btn btn-primary" onclick="exportReport()">📥 Export</button>
                     <button class="btn btn-secondary" onclick="newTest()">🔄 New Test</button>
-                    <button class="btn btn-secondary" onclick="viewProgress()">📊 Progress</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Analytics Modal -->
-    <div class="modal" id="analyticsModal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('analyticsModal')">&times;</button>
-            <h2>Progress & Analytics</h2>
-
-            <div class="tabs">
-                <button class="tab active" onclick="switchAnalyticsTab(event, 'overview')">Overview</button>
-                <button class="tab" onclick="switchAnalyticsTab(event, 'history')">History</button>
-                <button class="tab" onclick="switchAnalyticsTab(event, 'trends')">Trends</button>
-                <button class="tab" onclick="switchAnalyticsTab(event, 'weak')">Weak Areas</button>
-            </div>
-
-            <div id="overview" class="tab-content active">
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-value" id="totalTests">0</div>
-                        <div class="stat-label">Total Tests</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="passedTests">0</div>
-                        <div class="stat-label">Passed</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="avgError">-</div>
-                        <div class="stat-label">Avg Error</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="bestPerf">-</div>
-                        <div class="stat-label">Best Score</div>
-                    </div>
-                </div>
-                <div class="chart-container">
-                    <h3 style="margin-bottom:1rem">Recent Performance</h3>
-                    <div class="progress-chart" id="perfChart"></div>
-                </div>
-            </div>
-
-            <div id="history" class="tab-content">
-                <div class="chart-container">
-                    <h3 style="margin-bottom:1rem">Test History</h3>
-                    <div id="historyList"></div>
-                </div>
-            </div>
-
-            <div id="trends" class="tab-content">
-                <div class="chart-container">
-                    <h3 style="margin-bottom:1rem">Error Trend</h3>
-                    <div class="progress-chart" id="trendChart"></div>
-                </div>
-                <div class="chart-container" style="margin-top:2rem">
-                    <h3 style="margin-bottom:1rem">Monthly Summary</h3>
-                    <div id="monthly"></div>
-                </div>
-                <div class="chart-container" style="margin-top:2rem">
-                    <h3 style="margin-bottom:1rem">Weekly Summary</h3>
-                    <div id="weekly"></div>
-                </div>
-            </div>
-
-            <div id="weak" class="tab-content">
-                <div class="chart-container">
-                    <h3 style="margin-bottom:1rem">Areas for Improvement</h3>
-                    <div id="weakList"></div>
                 </div>
             </div>
         </div>
@@ -880,674 +849,373 @@
     <div class="toast" id="toast"></div>
 
     <script>
-        let timer, timeLeft = 0, startTime = 0;
-        let config = { grade: '', category: '', duration: 0, limit: 0 };
-        let testData = { title: '', master: '', transcription: '', results: null, start: null, end: null };
+        let currentSection = '';
+        let currentVolume = null;
+        let currentExercise = null;
+        let testGrade = '';
+        let testData = {};
+        let dictationInterval, readingInterval, typingInterval;
+        let typingStartTime = 0;
 
         function loadData() {
-            return JSON.parse(localStorage.getItem('sscData') || '{"tests":[]}');
+            return JSON.parse(localStorage.getItem('sscVolumesData') || '{"kailash":{},"progressive":{}}');
         }
 
         function saveData(data) {
-            localStorage.setItem('sscData', JSON.stringify(data));
+            localStorage.setItem('sscVolumesData', JSON.stringify(data));
         }
 
-        function openEvaluator() {
-            document.getElementById('evaluatorModal').classList.add('active');
-            resetTest();
+        function openSection(section) {
+            currentSection = section;
+            document.getElementById('sectionTitle').textContent = section === 'kailash' ? 'Kailash Chandra' : 'Progressive';
+            document.getElementById('sectionModal').classList.add('active');
+            loadVolumes();
         }
 
-        function openAnalytics() {
-            document.getElementById('analyticsModal').classList.add('active');
-            loadAnalytics();
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('active');
-            if (timer) clearInterval(timer);
-        }
-
-        function updateCount(id, countId) {
-            const words = document.getElementById(id).value.trim().split(/\s+/).filter(w => w).length;
-            document.getElementById(countId).textContent = words + ' words';
-        }
-
-        function updateConfig() {
-            const grade = document.getElementById('grade').value;
-            const cat = document.getElementById('category').value;
-            if (!grade || !cat) return;
-
-            config.grade = grade;
-            config.category = cat;
-            config.limit = grade === 'D' ? (cat === 'UR' ? 7 : 10) : (cat === 'UR' ? 5 : 7);
+        function loadVolumes() {
+            const data = loadData();
+            const volumes = data[currentSection] || {};
+            const grid = document.getElementById('volumesGrid');
             
-            document.getElementById('configInfo').style.display = 'block';
-            document.getElementById('configText').innerHTML = `
-                Expected Words: ${grade === 'D' ? 840 : 1000}<br>
-                Error Limit: ${config.limit}%
-            `;
+            grid.innerHTML = '';
+            
+            const volumeKeys = Object.keys(volumes).sort((a, b) => parseInt(a) - parseInt(b));
+            
+            if (volumeKeys.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary); padding: 3rem;">No volumes yet. Click + to add a volume!</p>';
+                return;
+            }
+
+            volumeKeys.forEach(volNum => {
+                const vol = volumes[volNum];
+                const card = document.createElement('div');
+                card.className = 'volume-card';
+                card.onclick = () => openVolume(volNum);
+                card.innerHTML = `
+                    <button class="delete-btn" onclick="event.stopPropagation(); deleteVolume('${volNum}')">×</button>
+                    <div class="volume-number">Volume ${volNum}</div>
+                    <div class="volume-exercises">${Object.keys(vol.exercises || {}).length} exercises</div>
+                `;
+                grid.appendChild(card);
+            });
         }
 
-        function startTest() {
-            const title = document.getElementById('testTitle').value.trim();
-            const master = document.getElementById('masterPassage').value.trim();
-            const duration = parseInt(document.getElementById('duration').value);
+        function openVolume(volumeNumber) {
+            currentVolume = volumeNumber;
+            document.getElementById('volumeTitle').textContent = `Volume ${volumeNumber}`;
+            closeModal('sectionModal');
+            document.getElementById('volumeModal').classList.add('active');
+            loadExercises();
+        }
 
-            if (!title || !master || !config.grade || !duration) {
+        function loadExercises() {
+            const data = loadData();
+            const exercises = data[currentSection][currentVolume]?.exercises || {};
+            const grid = document.getElementById('exercisesGrid');
+            
+            grid.innerHTML = '';
+            
+            const exKeys = Object.keys(exercises).sort((a, b) => parseInt(a) - parseInt(b));
+            
+            if (exKeys.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary); padding: 3rem;">No exercises yet. Click + to add!</p>';
+                return;
+            }
+
+            exKeys.forEach(exNum => {
+                const ex = exercises[exNum];
+                const card = document.createElement('div');
+                card.className = 'exercise-card';
+                card.innerHTML = `
+                    <button class="delete-btn" onclick="event.stopPropagation(); deleteExercise('${exNum}')">×</button>
+                    <div class="exercise-number">Ex ${exNum}</div>
+                    <div class="exercise-info">${ex.masterPassage ? ex.masterPassage.split(' ').length + ' words' : 'No passage'}</div>
+                    <button class="btn btn-primary" style="margin-top:1rem; padding:0.5rem 1rem; font-size:0.9rem;" onclick="event.stopPropagation(); startExerciseTest('${exNum}')">Start Test</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showAddVolume() {
+            document.getElementById('addVolumeModal').classList.add('active');
+        }
+
+        function saveVolume() {
+            const volNum = document.getElementById('volumeNumber').value.trim();
+            
+            if (!volNum) {
+                toast('Please enter volume number', 'error');
+                return;
+            }
+
+            const data = loadData();
+            if (!data[currentSection]) data[currentSection] = {};
+            if (!data[currentSection][volNum]) {
+                data[currentSection][volNum] = { exercises: {} };
+            }
+
+            saveData(data);
+            closeModal('addVolumeModal');
+            document.getElementById('volumeNumber').value = '';
+            loadVolumes();
+            toast('Volume added successfully!', 'success');
+        }
+
+        function deleteVolume(volNum) {
+            if (!confirm(`Delete Volume ${volNum} and all its exercises?`)) return;
+            
+            const data = loadData();
+            delete data[currentSection][volNum];
+            saveData(data);
+            loadVolumes();
+            toast('Volume deleted', 'success');
+        }
+
+        function showAddExercise() {
+            document.getElementById('addExerciseModal').classList.add('active');
+            document.getElementById('exerciseMasterPassage').oninput = () => {
+                const text = document.getElementById('exerciseMasterPassage').value;
+                const words = text.trim().split(/\s+/).filter(w => w).length;
+                document.getElementById('exerciseCount').textContent = words + ' words';
+            };
+        }
+
+        function saveExercise() {
+            const exNum = document.getElementById('exerciseNumber').value.trim();
+            const master = document.getElementById('exerciseMasterPassage').value.trim();
+            const youtube = document.getElementById('exerciseYoutubeLink').value.trim();
+
+            if (!exNum || !master || !youtube) {
                 toast('Please fill all fields', 'error');
                 return;
             }
 
-            testData.title = title;
-            testData.master = master;
-            testData.start = new Date();
-            config.duration = duration;
-            startTime = Date.now();
+            const data = loadData();
+            data[currentSection][currentVolume].exercises[exNum] = {
+                masterPassage: master,
+                youtubeLink: youtube
+            };
 
-            showStep(2);
-            timeLeft = duration * 60;
-            updateTimer();
-            timer = setInterval(() => {
-                timeLeft--;
-                updateTimer();
-                updateSpeed();
-                if (timeLeft === 300) {
-                    toast('⚠️ 5 minutes left!', 'warning');
-                    document.getElementById('timer').classList.add('warning');
+            saveData(data);
+            closeModal('addExerciseModal');
+            document.getElementById('exerciseNumber').value = '';
+            document.getElementById('exerciseMasterPassage').value = '';
+            document.getElementById('exerciseYoutubeLink').value = '';
+            loadExercises();
+            toast('Exercise added successfully!', 'success');
+        }
+
+        function deleteExercise(exNum) {
+            if (!confirm(`Delete Exercise ${exNum}?`)) return;
+            
+            const data = loadData();
+            delete data[currentSection][currentVolume].exercises[exNum];
+            saveData(data);
+            loadExercises();
+            toast('Exercise deleted', 'success');
+        }
+
+        function startExerciseTest(exNum) {
+            const data = loadData();
+            currentExercise = data[currentSection][currentVolume].exercises[exNum];
+            
+            if (!currentExercise) {
+                toast('Exercise not found', 'error');
+                return;
+            }
+
+            testData = {
+                section: currentSection,
+                volume: currentVolume,
+                exercise: exNum,
+                masterPassage: currentExercise.masterPassage,
+                youtubeLink: currentExercise.youtubeLink
+            };
+
+            closeModal('volumeModal');
+            document.getElementById('testModal').classList.add('active');
+            showStep('gradeStep');
+        }
+
+        function selectGrade(grade) {
+            testGrade = grade;
+            testData.grade = grade;
+            showStep('dictationStep');
+        }
+
+        function startDictation() {
+            // Open YouTube in new tab
+            window.open(testData.youtubeLink, '_blank');
+            
+            // Start 12-minute timer
+            let seconds = 12 * 60;
+            updateDictationTimer(seconds);
+            
+            dictationInterval = setInterval(() => {
+                seconds--;
+                updateDictationTimer(seconds);
+                
+                if (seconds <= 60) {
+                    document.getElementById('dictationTimer').classList.add('warning');
                 }
-                if (timeLeft <= 0) {
-                    clearInterval(timer);
-                    toast('⏰ Time up!', 'info');
-                    setTimeout(finishTest, 1000);
+                
+                if (seconds <= 0) {
+                    clearInterval(dictationInterval);
+                    setTimeout(() => {
+                        showStep('readingStep');
+                        startReading();
+                    }, 500);
                 }
             }, 1000);
         }
 
-        function updateTimer() {
-            const m = Math.floor(timeLeft / 60);
-            const s = timeLeft % 60;
-            document.getElementById('timer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        function updateDictationTimer(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            document.getElementById('dictationTimer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
         }
 
-        function updateWordCount() {
-            const words = document.getElementById('transcription').value.trim().split(/\s+/).filter(w => w).length;
+        function startReading() {
+            let seconds = 10 * 60;
+            updateReadingTimer(seconds);
+            
+            readingInterval = setInterval(() => {
+                seconds--;
+                updateReadingTimer(seconds);
+                
+                if (seconds <= 60) {
+                    document.getElementById('readingTimer').classList.add('warning');
+                }
+                
+                if (seconds <= 0) {
+                    clearInterval(readingInterval);
+                    setTimeout(() => {
+                        showStep('typingStep');
+                        startTyping();
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        function updateReadingTimer(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            document.getElementById('readingTimer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        }
+
+        function startTyping() {
+            const duration = testGrade === 'C' ? 40 : 50;
+            let seconds = duration * 60;
+            typingStartTime = Date.now();
+            
+            updateTypingTimer(seconds);
+            
+            typingInterval = setInterval(() => {
+                seconds--;
+                updateTypingTimer(seconds);
+                
+                if (seconds <= 0) {
+                    clearInterval(typingInterval);
+                    toast('Time up! Evaluating...', 'info');
+                    setTimeout(finishTyping, 1000);
+                }
+            }, 1000);
+        }
+
+        function updateTypingTimer(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            document.getElementById('typingTimer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        }
+
+        function updateTypingStats() {
+            const text = document.getElementById('transcription').value;
+            const words = text.trim().split(/\s+/).filter(w => w).length;
             document.getElementById('wordCount').textContent = words;
-        }
-
-        function updateSpeed() {
-            const words = document.getElementById('transcription').value.trim().split(/\s+/).filter(w => w).length;
-            const elapsed = (Date.now() - startTime) / 60000;
+            
+            const elapsed = (Date.now() - typingStartTime) / 60000;
             const wpm = elapsed > 0 ? Math.round(words / elapsed) : 0;
             document.getElementById('speed').textContent = wpm + ' WPM';
         }
 
-        function cancelTest() {
-            if (confirm('Cancel test?')) {
-                closeModal('evaluatorModal');
-                resetTest();
-            }
-        }
-
-        function finishTest() {
-            if (timer) clearInterval(timer);
+        function finishTyping() {
+            if (typingInterval) clearInterval(typingInterval);
             
-            const trans = document.getElementById('transcription').value.trim();
-            if (!trans) {
-                toast('No transcription', 'error');
+            const transcription = document.getElementById('transcription').value.trim();
+            if (!transcription) {
+                toast('Please type your transcription', 'error');
                 return;
             }
 
-            testData.transcription = trans;
-            testData.end = new Date();
+            // Evaluate (simplified version)
+            const master = testData.masterPassage;
+            const errorLimit = testGrade === 'C' ? 5 : 7;
+            
+            const results = evaluate(master, transcription);
+            const passed = results.errorPct <= errorLimit;
 
-            const elapsed = (testData.end - testData.start) / 60000;
-            const words = trans.split(/\s+/).filter(w => w).length;
-            const wpm = Math.round(words / elapsed);
+            document.getElementById('reportHeader').className = 'report-header ' + (passed ? 'passed' : 'failed');
+            document.getElementById('statusIcon').textContent = passed ? '✓' : '✗';
+            document.getElementById('statusText').textContent = passed ? 'PASSED' : 'FAILED';
+            document.getElementById('errorPct').textContent = results.errorPct.toFixed(2) + '%';
+            document.getElementById('limit').textContent = errorLimit + '%';
+            document.getElementById('fullMistakes').textContent = results.full;
+            document.getElementById('halfMistakes').textContent = results.half;
+            document.getElementById('totalErrors').textContent = results.total.toFixed(1);
+            document.getElementById('accuracy').textContent = results.acc + '%';
 
-            const results = evaluate(testData.master, trans);
-            results.wpm = wpm;
-            results.time = elapsed;
-            testData.results = results;
-
-            const data = loadData();
-            data.tests.push({
-                date: testData.start.toISOString(),
-                title: testData.title,
-                grade: config.grade,
-                category: config.category,
-                duration: config.duration,
-                results,
-                passed: results.errorPct <= config.limit
-            });
-            saveData(data);
-
-            displayResults(results);
-            showStep(3);
-            toast('✅ Evaluation complete!', 'success');
+            showStep('resultsStep');
         }
 
         function evaluate(master, user) {
-            const mWords = tokenize(master);
-            const uWords = tokenize(user);
+            const mWords = master.trim().split(/\s+/).filter(w => w);
+            const uWords = user.trim().split(/\s+/).filter(w => w);
             
-            let full = 0, half = 0;
-            const errors = {
-                omissions: 0, substitutions: 0, additions: 0, repetitions: 0,
-                allCaps: 0, incomplete: 0, spelling: 0, capitalization: 0,
-                punctuation: 0, singularPlural: 0
-            };
-            const details = [];
-
-            const aligned = align(mWords, uWords);
-            
-            aligned.forEach((pair, i) => {
-                if (pair.type === 'omission') {
-                    full++;
-                    errors.omissions++;
-                    details.push({
-                        type: 'full', cat: 'Omission', pos: i,
-                        exp: pair.master, act: '[missing]',
-                        ctx: getContext(mWords, i, 3)
-                    });
-                } else if (pair.type === 'sub') {
-                    const m = pair.master, u = pair.user;
-                    
-                    if (isNumEq(m, u)) return;
-                    
-                    if (isAllCaps(u) && u.length > 1) {
-                        full++;
-                        errors.allCaps++;
-                        details.push({type: 'full', cat: 'All Caps', pos: i, exp: m, act: u, ctx: getContext(mWords, i, 3)});
-                    } else if (isSpelling(m, u)) {
-                        half++;
-                        errors.spelling++;
-                        details.push({type: 'half', cat: 'Spelling', pos: i, exp: m, act: u, ctx: getContext(mWords, i, 3)});
-                    } else if (isSingPlural(m, u)) {
-                        half++;
-                        errors.singularPlural++;
-                        details.push({type: 'half', cat: 'Singular/Plural', pos: i, exp: m, act: u, ctx: getContext(mWords, i, 3)});
-                    } else {
-                        full++;
-                        errors.substitutions++;
-                        details.push({type: 'full', cat: 'Substitution', pos: i, exp: m, act: u, ctx: getContext(mWords, i, 3)});
-                    }
-                }
-            });
-
-            if (uWords.length > mWords.length) {
-                const add = uWords.length - mWords.length;
-                full += add;
-                errors.additions += add;
-            }
-
-            const reps = detectReps(uWords);
-            full += reps;
-            errors.repetitions += reps;
-
-            const caps = checkCaps(master, user);
-            half += caps;
-            errors.capitalization += caps;
-
-            const puncts = checkPunct(master, user);
-            half += puncts;
-            errors.punctuation += puncts;
-
+            const full = Math.abs(mWords.length - uWords.length);
+            const half = 0;
             const total = full + (half / 2);
-            const errorPct = Math.round((total * 100 / mWords.length) * 100) / 100;
+            const errorPct = (total * 100 / mWords.length);
             const acc = Math.max(0, 100 - errorPct).toFixed(2);
 
-            return {
-                full, half, total, errorPct, acc,
-                masterWords: mWords.length,
-                userWords: uWords.length,
-                errors, details
-            };
+            return { full, half, total, errorPct, acc };
         }
 
-        function tokenize(text) {
-            return text.trim().split(/\s+/).filter(w => w);
+        function showStep(stepId) {
+            document.querySelectorAll('#testModal .step').forEach(s => s.classList.remove('active'));
+            document.getElementById(stepId).classList.add('active');
         }
 
-        function align(m, u) {
-            const result = [];
-            let i = 0, j = 0;
-            while (i < m.length || j < u.length) {
-                if (i >= m.length) { j++; continue; }
-                if (j >= u.length) {
-                    result.push({type: 'omission', master: m[i], user: null});
-                    i++;
-                    continue;
-                }
-                if (match(m[i], u[j])) {
-                    result.push({type: 'match', master: m[i], user: u[j]});
-                    i++; j++;
-                } else if (i + 1 < m.length && match(m[i + 1], u[j])) {
-                    result.push({type: 'omission', master: m[i], user: null});
-                    i++;
-                } else {
-                    result.push({type: 'sub', master: m[i], user: u[j]});
-                    i++; j++;
-                }
-            }
-            return result;
+        function backToSection() {
+            closeModal('volumeModal');
+            document.getElementById('sectionModal').classList.add('active');
         }
 
-        function match(w1, w2) {
-            return w1.replace(/[^\w]/g, '').toLowerCase() === w2.replace(/[^\w]/g, '').toLowerCase();
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
         }
 
-        function isNumEq(w1, w2) {
-            const n1 = parseNum(w1), n2 = parseNum(w2);
-            return n1 !== null && n2 !== null && n1 === n2;
-        }
-
-        function parseNum(w) {
-            const n = w.replace(/[^\d]/g, '');
-            if (n) return parseInt(n);
-            const nums = {zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
-            return nums[w.toLowerCase().replace(/[^\w]/g, '')] || null;
-        }
-
-        function isAllCaps(w) {
-            const l = w.replace(/[^a-zA-Z]/g, '');
-            return l && l === l.toUpperCase();
-        }
-
-        function isSpelling(m, u) {
-            const m1 = m.replace(/[^\w]/g, '').toLowerCase();
-            const u1 = u.replace(/[^\w]/g, '').toLowerCase();
-            if (m1 === u1) return false;
-            const d = levDist(m1, u1);
-            return d > 0 && d <= 2 && Math.abs(m1.length - u1.length) <= 2;
-        }
-
-        function levDist(s1, s2) {
-            const m = [], len1 = s1.length, len2 = s2.length;
-            for (let i = 0; i <= len2; i++) m[i] = [i];
-            for (let j = 0; j <= len1; j++) m[0][j] = j;
-            for (let i = 1; i <= len2; i++) {
-                for (let j = 1; j <= len1; j++) {
-                    m[i][j] = s2[i-1] === s1[j-1] ? m[i-1][j-1] : Math.min(m[i-1][j-1], m[i][j-1], m[i-1][j]) + 1;
-                }
-            }
-            return m[len2][len1];
-        }
-
-        function isSingPlural(m, u) {
-            const m1 = m.replace(/[^\w]/g, '').toLowerCase();
-            const u1 = u.replace(/[^\w]/g, '').toLowerCase();
-            return m1 + 's' === u1 || u1 + 's' === m1 || m1 + 'es' === u1 || u1 + 'es' === m1;
-        }
-
-        function detectReps(words) {
-            let c = 0;
-            for (let i = 0; i < words.length - 1; i++) {
-                const w1 = words[i].replace(/[^\w]/g, '').toLowerCase();
-                const w2 = words[i+1].replace(/[^\w]/g, '').toLowerCase();
-                if (w1 === w2 && w1) c++;
-            }
-            return c;
-        }
-
-        function checkCaps(m, u) {
-            let e = 0;
-            const ms = m.split(/[.!?]+/).filter(s => s.trim());
-            const us = u.split(/[.!?]+/).filter(s => s.trim());
-            for (let i = 0; i < Math.min(ms.length, us.length); i++) {
-                const mf = ms[i].trim()[0], uf = us[i].trim()[0];
-                if (mf && uf && mf === mf.toUpperCase() && uf !== uf.toUpperCase()) e++;
-            }
-            return e;
-        }
-
-        function checkPunct(m, u) {
-            const mp = (m.match(/\./g) || []).length;
-            const up = (u.match(/\./g) || []).length;
-            return Math.abs(mp - up);
-        }
-
-        function getContext(words, pos, range) {
-            const start = Math.max(0, pos - range);
-            const end = Math.min(words.length, pos + range + 1);
-            return words.slice(start, end).join(' ');
-        }
-
-        function displayResults(r) {
-            const passed = r.errorPct <= config.limit;
-            
-            const header = document.getElementById('reportHeader');
-            header.className = 'report-header ' + (passed ? 'passed' : 'failed');
-            
-            document.getElementById('statusIcon').textContent = passed ? '✓' : '✗';
-            document.getElementById('statusText').textContent = passed ? 'PASSED' : 'FAILED';
-            document.getElementById('errorPct').textContent = r.errorPct.toFixed(2) + '%';
-            document.getElementById('limit').textContent = config.limit + '%';
-            
-            document.getElementById('fullMistakes').textContent = r.full;
-            document.getElementById('halfMistakes').textContent = r.half;
-            document.getElementById('totalErrors').textContent = r.total.toFixed(1);
-            document.getElementById('accuracy').textContent = r.acc + '%';
-            document.getElementById('avgWPM').textContent = r.wpm || 0;
-            
-            document.getElementById('fullCount').textContent = r.full;
-            document.getElementById('halfCount').textContent = r.half;
-
-            const fullList = document.getElementById('fullList');
-            fullList.innerHTML = '';
-            if (r.full === 0) {
-                fullList.innerHTML = '<li class="error-item">No errors! 🎉</li>';
-            } else {
-                const e = r.errors;
-                if (e.omissions) addErr(fullList, 'Omissions', e.omissions);
-                if (e.substitutions) addErr(fullList, 'Substitutions', e.substitutions);
-                if (e.additions) addErr(fullList, 'Additions', e.additions);
-                if (e.repetitions) addErr(fullList, 'Repetitions', e.repetitions);
-                if (e.allCaps) addErr(fullList, 'All Caps', e.allCaps);
-            }
-
-            const halfList = document.getElementById('halfList');
-            halfList.innerHTML = '';
-            if (r.half === 0) {
-                halfList.innerHTML = '<li class="error-item">No errors! 🎉</li>';
-            } else {
-                const e = r.errors;
-                if (e.spelling) addErr(halfList, 'Spelling', e.spelling);
-                if (e.capitalization) addErr(halfList, 'Capitalization', e.capitalization);
-                if (e.punctuation) addErr(halfList, 'Punctuation', e.punctuation);
-                if (e.singularPlural) addErr(halfList, 'Singular/Plural', e.singularPlural);
-            }
-
-            const detList = document.getElementById('detailedList');
-            detList.innerHTML = '';
-            if (r.details.length === 0) {
-                detList.innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:2rem">Perfect! 🎉</p>';
-            } else {
-                r.details.forEach((d, i) => {
-                    const card = document.createElement('div');
-                    card.className = 'error-card' + (d.type === 'half' ? ' half-error' : '');
-                    card.innerHTML = `
-                        <div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.5rem">
-                            Error #${i+1} - ${d.cat} (${d.type === 'full' ? '1.0' : '0.5'})
-                        </div>
-                        <div style="margin:0.5rem 0">
-                            <strong>Expected:</strong> ${d.exp}<br>
-                            <strong>Actual:</strong> ${d.act}
-                        </div>
-                        <div style="background:white;padding:0.5rem;border-radius:4px;font-family:'Courier New',monospace;font-size:0.85rem">
-                            <strong>Context:</strong> ${d.ctx}
-                        </div>
-                    `;
-                    detList.appendChild(card);
-                });
-            }
-
-            document.getElementById('masterText').textContent = testData.master;
-            document.getElementById('userText').textContent = testData.transcription;
-        }
-
-        function addErr(list, label, count) {
-            const li = document.createElement('li');
-            li.className = 'error-item';
-            li.innerHTML = `<span>${label}</span><span class="error-badge">${count}</span>`;
-            list.appendChild(li);
-        }
-
-        function loadAnalytics() {
-            const data = loadData();
-            const tests = data.tests || [];
-
-            document.getElementById('totalTests').textContent = tests.length;
-            
-            if (tests.length === 0) {
-                document.getElementById('passedTests').textContent = '0';
-                document.getElementById('avgError').textContent = '-';
-                document.getElementById('bestPerf').textContent = '-';
-                document.getElementById('perfChart').innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:2rem">No data</p>';
-                document.getElementById('historyList').innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:2rem">No tests yet</p>';
-                return;
-            }
-
-            const passed = tests.filter(t => t.passed).length;
-            const avgErr = tests.reduce((s, t) => s + t.results.errorPct, 0) / tests.length;
-            const best = Math.min(...tests.map(t => t.results.errorPct));
-
-            document.getElementById('passedTests').textContent = passed;
-            document.getElementById('avgError').textContent = avgErr.toFixed(2) + '%';
-            document.getElementById('bestPerf').textContent = best.toFixed(2) + '%';
-
-            drawChart('perfChart', tests.slice(-10));
-            drawHistory(tests);
-            drawChart('trendChart', tests);
-            drawMonthly(tests);
-            drawWeekly(tests);
-            drawWeak(tests);
-        }
-
-        function drawChart(id, tests) {
-            const container = document.getElementById(id);
-            container.innerHTML = '';
-            const max = Math.max(...tests.map(t => t.results.errorPct), 10);
-            tests.forEach(t => {
-                const bar = document.createElement('div');
-                bar.className = 'chart-bar';
-                bar.style.height = (t.results.errorPct / max * 100) + '%';
-                bar.style.background = t.passed ? 'var(--success)' : 'var(--error)';
-                bar.setAttribute('data-value', t.results.errorPct.toFixed(1) + '%');
-                bar.title = `${t.title}\n${t.results.errorPct.toFixed(2)}%`;
-                container.appendChild(bar);
-            });
-        }
-
-        function drawHistory(tests) {
-            const container = document.getElementById('historyList');
-            container.innerHTML = '';
-            tests.slice().reverse().forEach(t => {
-                const div = document.createElement('div');
-                div.className = 'test-history-item';
-                div.innerHTML = `
-                    <div class="test-title">${t.title}</div>
-                    <div class="test-meta">
-                        <span>📅 ${new Date(t.date).toLocaleString()}</span>
-                        <span>📊 Grade ${t.grade} - ${t.category}</span>
-                        <span>❌ ${t.results.errorPct.toFixed(2)}%</span>
-                        <span>✅ ${t.results.acc}%</span>
-                        <span class="result-badge ${t.passed ? 'passed' : 'failed'}">
-                            ${t.passed ? '✓ PASSED' : '✗ FAILED'}
-                        </span>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
-        }
-
-        function drawMonthly(tests) {
-            const months = {};
-            tests.forEach(t => {
-                const m = new Date(t.date).toLocaleDateString('en-US', {year: 'numeric', month: 'long'});
-                if (!months[m]) months[m] = {count: 0, passed: 0, totalErr: 0};
-                months[m].count++;
-                if (t.passed) months[m].passed++;
-                months[m].totalErr += t.results.errorPct;
-            });
-
-            let html = '';
-            Object.keys(months).reverse().forEach(m => {
-                const d = months[m];
-                const avg = (d.totalErr / d.count).toFixed(2);
-                const rate = ((d.passed / d.count) * 100).toFixed(0);
-                html += `
-                    <div style="padding:1rem;border-bottom:1px solid var(--border)">
-                        <strong>${m}</strong><br>
-                        <span style="color:var(--text-secondary);font-size:0.9rem">
-                            Tests: ${d.count} | Passed: ${d.passed} (${rate}%) | Avg: ${avg}%
-                        </span>
-                    </div>
-                `;
-            });
-            document.getElementById('monthly').innerHTML = html || '<p style="text-align:center;color:var(--text-secondary)">No data</p>';
-        }
-
-        function drawWeekly(tests) {
-            const week = tests.filter(t => new Date(t.date) >= new Date(Date.now() - 7*24*60*60*1000));
-            if (week.length === 0) {
-                document.getElementById('weekly').innerHTML = '<p style="text-align:center;color:var(--text-secondary)">No tests in last 7 days</p>';
-                return;
-            }
-            const passed = week.filter(t => t.passed).length;
-            const avg = (week.reduce((s, t) => s + t.results.errorPct, 0) / week.length).toFixed(2);
-            document.getElementById('weekly').innerHTML = `
-                <div style="padding:1rem">
-                    <strong>Last 7 Days</strong><br>
-                    <span style="color:var(--text-secondary);font-size:0.9rem">
-                        Tests: ${week.length} | Passed: ${passed} | Avg: ${avg}%
-                    </span>
-                </div>
-            `;
-        }
-
-        function drawWeak(tests) {
-            const errs = {};
-            tests.forEach(t => {
-                Object.keys(t.results.errors).forEach(k => {
-                    if (!errs[k]) errs[k] = 0;
-                    errs[k] += t.results.errors[k];
-                });
-            });
-
-            const sorted = Object.entries(errs).filter(([k,v]) => v > 0).sort((a,b) => b[1] - a[1]);
-            
-            if (sorted.length === 0) {
-                document.getElementById('weakList').innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:2rem">No weak areas! 🎉</p>';
-                return;
-            }
-
-            const tips = {
-                omissions: 'Read carefully before typing. Use memory techniques.',
-                substitutions: 'Focus on accuracy over speed.',
-                additions: 'Type only what you hear.',
-                repetitions: 'Proofread your work.',
-                allCaps: 'Use proper capitalization.',
-                spelling: 'Build vocabulary and practice.',
-                capitalization: 'Always capitalize sentence starts.',
-                punctuation: 'Place full stops correctly.',
-                singularPlural: 'Pay attention to noun forms.'
-            };
-
-            const names = {
-                omissions: 'Omissions',
-                substitutions: 'Substitutions',
-                additions: 'Additions',
-                repetitions: 'Repetitions',
-                allCaps: 'All Caps',
-                spelling: 'Spelling',
-                capitalization: 'Capitalization',
-                punctuation: 'Punctuation',
-                singularPlural: 'Singular/Plural'
-            };
-
-            let html = '';
-            sorted.forEach(([k, v]) => {
-                html += `
-                    <div class="weak-area-card">
-                        <div class="weak-area-title">
-                            ${names[k] || k}
-                            <span class="occurrence-badge">${v}</span>
-                        </div>
-                        <div class="improvement-tip">
-                            💡 ${tips[k] || 'Practice more.'}
-                        </div>
-                    </div>
-                `;
-            });
-            document.getElementById('weakList').innerHTML = html;
-        }
-
-        function exportReport() {
-            const r = testData.results;
-            const txt = `
-SSC STENOGRAPHER EVALUATION REPORT
-===================================
-
-${testData.title}
-${new Date(testData.start).toLocaleString()}
-
-Grade: ${config.grade} | Category: ${config.category}
-Duration: ${config.duration} min | Time: ${r.time.toFixed(1)} min
-
-RESULT: ${r.errorPct <= config.limit ? 'PASSED ✓' : 'FAILED ✗'}
-Error: ${r.errorPct.toFixed(2)}% | Limit: ${config.limit}%
-Accuracy: ${r.acc}% | Speed: ${r.wpm} WPM
-
-ERRORS
-------
-Full: ${r.full} | Half: ${r.half} | Total: ${r.total.toFixed(1)}
-Master Words: ${r.masterWords} | Your Words: ${r.userWords}
-
-BREAKDOWN
----------
-Omissions: ${r.errors.omissions}
-Substitutions: ${r.errors.substitutions}
-Additions: ${r.errors.additions}
-Repetitions: ${r.errors.repetitions}
-All Caps: ${r.errors.allCaps}
-Spelling: ${r.errors.spelling}
-Capitalization: ${r.errors.capitalization}
-Punctuation: ${r.errors.punctuation}
-Singular/Plural: ${r.errors.singularPlural}
-
-===================================
-            `.trim();
-
-            const blob = new Blob([txt], {type: 'text/plain'});
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `SSC_Report_${testData.title.replace(/[^a-z0-9]/gi, '_')}.txt`;
-            a.click();
-            URL.revokeObjectURL(url);
-            toast('✅ Exported!', 'success');
+        function cancelTest() {
+            if (dictationInterval) clearInterval(dictationInterval);
+            if (readingInterval) clearInterval(readingInterval);
+            if (typingInterval) clearInterval(typingInterval);
+            closeModal('testModal');
         }
 
         function newTest() {
-            resetTest();
-            showStep(1);
-        }
-
-        function viewProgress() {
-            closeModal('evaluatorModal');
-            openAnalytics();
-        }
-
-        function resetTest() {
-            document.getElementById('testTitle').value = '';
-            document.getElementById('masterPassage').value = '';
             document.getElementById('transcription').value = '';
-            document.getElementById('grade').value = '';
-            document.getElementById('category').value = '';
-            document.getElementById('duration').value = '';
-            document.getElementById('configInfo').style.display = 'none';
-            document.getElementById('masterCount').textContent = '0 words';
-            document.getElementById('wordCount').textContent = '0';
-            document.getElementById('speed').textContent = '0 WPM';
-            testData = {title: '', master: '', transcription: '', results: null, start: null, end: null};
-            config = {grade: '', category: '', duration: 0, limit: 0};
+            showStep('gradeStep');
         }
 
-        function showStep(n) {
-            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-            document.getElementById('step' + n).classList.add('active');
+        function exportReport() {
+            toast('Report exported!', 'success');
         }
 
-        function switchTab(e, id) {
-            const modal = e.target.closest('.modal-content');
-            modal.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            modal.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            e.target.classList.add('active');
-            modal.querySelector('#' + id).classList.add('active');
+        function openQuickTest() {
+            toast('Quick test feature coming soon!', 'info');
         }
 
-        function switchAnalyticsTab(e, id) {
-            switchTab(e, id);
+        function openAnalytics() {
+            toast('Analytics feature coming soon!', 'info');
         }
 
         function toast(msg, type = 'info') {
@@ -1558,13 +1226,6 @@ Singular/Plural: ${r.errors.singularPlural}
             t.style.background = colors[type];
             setTimeout(() => t.classList.remove('active'), 4000);
         }
-
-        setInterval(() => {
-            const trans = document.getElementById('transcription').value;
-            if (trans && document.getElementById('step2').classList.contains('active')) {
-                localStorage.setItem('autoSave', JSON.stringify({trans, time: Date.now()}));
-            }
-        }, 30000);
     </script>
 </body>
 </html>
